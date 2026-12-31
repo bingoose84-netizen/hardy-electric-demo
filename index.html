@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hardy — Nashville, TN</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#173042;background:#f6f9fb;line-height:1.5}
+.banner{background:#f97316;color:#fff;text-align:center;padding:18px 14px;font-weight:800;font-size:clamp(22px,5vw,38px)}
+.banner small{display:block;font-size:16px}.sticker{text-align:center;background:#fff3e6;padding:10px;font-weight:700}
+header{background:#0b3b5c;color:#fff;padding:18px}.wrap{max-width:1050px;margin:auto;padding:0 18px}
+.logo{font-size:30px;font-weight:900}.logo span{color:#7dd3fc}nav a{color:#fff;margin-right:16px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;padding:34px 0}@media(max-width:760px){.hero{grid-template-columns:1fr}}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.05;margin:8px 0}.stars{color:#b45309;font-size:22px;font-weight:800}
+.btn{display:inline-block;background:#f97316;color:#fff;padding:14px 20px;border-radius:8px;text-decoration:none;font-weight:800;border:0;cursor:pointer}
+.card{background:#fff;border-radius:14px;padding:20px;box-shadow:0 8px 28px #0002}
+.chat{height:300px;overflow:auto;border:1px solid #dbe5ec;border-radius:10px;padding:12px;background:#fbfdff}
+.msg{margin:8px 0;padding:10px 12px;border-radius:12px;max-width:88%}.bot{background:#e8f3fa}.me{background:#ffedd5;margin-left:auto}
+textarea{width:100%;padding:12px;border:1px solid #b8c9d6;border-radius:8px;margin:8px 0;font:inherit}
+.chips button{margin:4px;padding:8px 12px;border-radius:999px;border:1px solid #0b3b5c;background:#fff;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;padding:24px 0}
+footer{background:#0b3b5c;color:#fff;padding:26px 0;margin-top:30px}.sticky{position:sticky;bottom:0;background:#fff;padding:10px;text-align:center;box-shadow:0 -4px 18px #0002}
+</style></head><body>
+<div class="banner">$99 ONE-TIME — NO MONTHLY<small>Custom domain included</small></div>
+<div class="sticker">This is what you get after the purchase 👇</div>
+<header><div class="wrap"><div class="logo">Hardy <span>Electric</span></div><nav><a href="#book">Book service</a><a href="#services">Services</a><a href="#areas">Areas</a><a href="tel:+16158834003">(615) 883-4003</a></nav></div></header>
+<main class="wrap"><section class="hero"><div>
+<div class="stars">★★★★★ 4.9 · 132 reviews</div><h1>Nashville electrician you can book after 4pm, too.</h1><p>Family-run electrical contractor serving Nashville since 1985. Owner Alan Hardy. Same-day service, panels, generators and EV chargers.</p><p><strong>Hours:</strong> Mon–Fri 7:00am–4:00pm · Closed weekends — book online anytime</p>
+<a class="btn" href="tel:+16158834003">Call (615) 883-4003</a></div>
+<div class="card" id="book"><h2>Book service</h2><p>Tell us what is happening — no phone tag, even after hours.</p>
+<div class="chat" id="chat"></div><div class="chips" id="chips"></div>
+<textarea id="input" rows="2" placeholder="Type here..."></textarea>
+<button class="btn" id="send" style="width:100%">Send</button></div></section>
+<section id="services"><h2>Services</h2><div class="grid"><div class="card"><h3>Electrical Troubleshooting</h3><p>Fast diagnosis and repair for outlets, breakers and wiring.</p></div><div class="card"><h3>Panel Upgrades</h3><p>Breaker panel repair and upgrades for older homes.</p></div><div class="card"><h3>Generator Installation</h3><p>Backup generator installation so outages do not stop your home.</p></div><div class="card"><h3>EV Charger Installation</h3><p>Level 2 home charging installed safely.</p></div></div></section>
+<section id="areas" class="card"><h2>Service areas</h2><p>Nashville, Hermitage, Donelson, Mt. Juliet, Hendersonville and nearby Middle Tennessee.</p><p>241 Craigmeade Dr #2406, Nashville, TN 37214</p></section></main>
+<footer><div class="wrap">Hardy Electric · Nashville, TN · (615) 883-4003</div></footer>
+<div class="sticky"><a class="btn" href="#book">Book online</a> <a class="btn" href="tel:+16158834003">Call now</a></div>
+<script>
+const chat=document.getElementById('chat'),input=document.getElementById('input'),chips=document.getElementById('chips');let step=0,data={};
+function add(t,who='bot'){let d=document.createElement('div');d.className='msg '+who;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function setChips(l){chips.innerHTML='';l.forEach(x=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>{input.value=x;send()};chips.appendChild(b)})}
+function ask(){const q=["Hi, I'm Alan's booking assistant. What do you need help with today?","How urgent is it?","What time works best for you?","What's your name?","What's the best phone number to reach you?"];add(q[step]);setChips(step==1?['Emergency','Today if possible','This week']:step==2?['Morning','Afternoon','Evening','First available']:[])}
+function send(){let v=input.value.trim();if(!v)return;add(v,'me');input.value='';data[['job','urgency','time','name','phone'][step]]=v;step++;
+if(step<5){setTimeout(ask,250)}else{chips.innerHTML='';add(`You're booked in, ${data.name}. Job: ${data.job}. Urgency: ${data.urgency}. Preferred time: ${data.time}. We will confirm at ${data.phone}.`);
+let body=encodeURIComponent(`New booking lead\nJob: ${data.job}\nUrgency: ${data.urgency}\nTime: ${data.time}\nName: ${data.name}\nPhone: ${data.phone}`);
+let a=document.createElement('a');a.className='btn';a.style.marginTop='10px';a.textContent='Send this lead by email';a.href=`mailto:a.hardyelectric@gmail.com?subject=${encodeURIComponent('New booking lead — '+data.name)}&body=${body}`;chat.appendChild(a);}}
+document.getElementById('send').onclick=send;input.addEventListener('keydown',e=>{if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();send()}});ask();
+</script></body></html>
